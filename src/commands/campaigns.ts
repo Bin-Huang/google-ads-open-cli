@@ -13,7 +13,7 @@ export function registerCampaignCommands(program: Command): void {
       try {
         const creds = await loadCredentials(program.opts().credentials);
         const id = normalizeCustomerId(customerId);
-        let query = `SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.bidding_strategy_type, campaign.campaign_budget, campaign.start_date, campaign.end_date, campaign.serving_status FROM campaign`;
+        let query = `SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.bidding_strategy_type, campaign.campaign_budget, campaign.start_date_time, campaign.end_date_time, campaign.serving_status FROM campaign`;
         const conditions: string[] = [];
         if (opts.status) conditions.push(`campaign.status = '${opts.status}'`);
         if (conditions.length > 0) query += ` WHERE ${conditions.join(" AND ")}`;
@@ -35,7 +35,7 @@ export function registerCampaignCommands(program: Command): void {
         const data = await queryGaql({
           creds,
           customerId: id,
-          query: `SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.advertising_channel_sub_type, campaign.bidding_strategy_type, campaign.campaign_budget, campaign.start_date, campaign.end_date, campaign.serving_status, campaign.network_settings.target_google_search, campaign.network_settings.target_search_network, campaign.network_settings.target_content_network, campaign.url_custom_parameters FROM campaign WHERE campaign.id = ${campaignId}`,
+          query: `SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.advertising_channel_sub_type, campaign.bidding_strategy_type, campaign.campaign_budget, campaign.start_date_time, campaign.end_date_time, campaign.serving_status, campaign.network_settings.target_google_search, campaign.network_settings.target_search_network, campaign.network_settings.target_content_network, campaign.url_custom_parameters FROM campaign WHERE campaign.id = ${campaignId}`,
         });
         output(data, program.opts().format);
       } catch (err) {
